@@ -10,7 +10,7 @@ import time
 import re
 import whisper
 
-# Mengatur tema tampilan dasar
+
 ctk.set_appearance_mode("Dark")
 ctk.set_default_color_theme("dark-blue")
 
@@ -18,12 +18,12 @@ class StemSyncApp(ctk.CTk):
     def __init__(self):
         super().__init__()
 
-        # Konfigurasi Jendela Utama (Rasio 16:9 Landscape)
+
         self.title("StemSync ARA (Smart Audio Router, AI Lyrics & Demucs All-in-One)")
         self.geometry("960x540")
         self.resizable(False, False)
 
-        # Variabel kontrol audio & routing
+      
         self.selected_folder = ""
         self.is_playing = False
         self.is_paused = False
@@ -39,19 +39,19 @@ class StemSyncApp(ctk.CTk):
         self.progress_thread = None
         self.is_seeking = False
         
-        # Penyimpanan data lirik terstruktur & elemen UI lirik
+     
         self.lyrics_timed = []
         self.lyric_labels = []
         self.current_active_lyric_index = -1
         
-        # Penanda untuk mengunci lirik manual agar tidak tertimpa lirik otomatis folder
+       
         self.manual_loaded = False
 
-        # Ambil daftar perangkat audio yang valid
+       
         self.devices = sd.query_devices()
         self.device_list = [f"{i}: {d['name']}" for i, d in enumerate(self.devices) if d['max_output_channels'] > 0]
 
-        # --- HEADER ---
+      
         self.header_frame = ctk.CTkFrame(self, fg_color="transparent")
         self.header_frame.pack(fill="x", padx=20, pady=(15, 10))
 
@@ -62,11 +62,11 @@ class StemSyncApp(ctk.CTk):
         )
         self.title_label.pack(side="left")
 
-        # --- MAIN CONTAINER (2 KOLOM SPLIT SCREEN) ---
+   
         self.main_container = ctk.CTkFrame(self, fg_color="transparent")
         self.main_container.pack(fill="both", expand=True, padx=20, pady=10)
 
-        # 1. KOLOM KIRI (MIXER & DEVICE ROUTING)
+  
         self.left_frame = ctk.CTkFrame(self.main_container, width=480)
         self.left_frame.pack(side="left", fill="both", expand=True, padx=(0, 10))
 
@@ -77,7 +77,7 @@ class StemSyncApp(ctk.CTk):
         )
         self.mixer_title.pack(anchor="w", padx=15, pady=(10, 5))
 
-        # Pengaturan Perangkat Output (Routing)
+       
         frame_dev = ctk.CTkFrame(self.left_frame, fg_color="#2b2b2b")
         frame_dev.pack(fill="x", padx=15, pady=5)
 
@@ -93,7 +93,7 @@ class StemSyncApp(ctk.CTk):
         self.combo_b.set(default_speaker)
         self.combo_b.pack(padx=10, pady=(2, 10))
 
-        # Tombol Integrasi Demucs & Pilih Folder Stems
+      
         btn_action_frame = ctk.CTkFrame(self.left_frame, fg_color="transparent")
         btn_action_frame.pack(fill="x", padx=15, pady=8)
 
@@ -114,7 +114,7 @@ class StemSyncApp(ctk.CTk):
         self.lbl_folder = ctk.CTkLabel(self.left_frame, text="Folder: Belum ada folder dipilih", text_color="gray", font=ctk.CTkFont(size=11))
         self.lbl_folder.pack(anchor="w", padx=15, pady=(0, 5))
 
-        # Virtual Mixer Sliders (Volume Kontrol per Instrumen)
+     
         self.stem_controls = {}
         stem_names = [("Vocals", "vocals"), ("Drums", "drums"), ("Bass", "bass"), ("Other / Gitar", "other")]
 
@@ -130,7 +130,7 @@ class StemSyncApp(ctk.CTk):
             
             self.stem_controls[key] = slider
 
-        # 2. KOLOM KANAN (PLAYER & KARAOKE LRC)
+
         self.right_frame = ctk.CTkFrame(self.main_container, width=450)
         self.right_frame.pack(side="right", fill="both", expand=True, padx=(10, 0))
 
@@ -148,7 +148,7 @@ class StemSyncApp(ctk.CTk):
         )
         self.song_label.pack(anchor="w", padx=15, pady=5)
 
-        # Seekbar / Progress Bar Interaktif
+        
         self.progressbar = ctk.CTkSlider(self.right_frame, from_=0.0, to=1.0, number_of_steps=1000, command=self.on_seek)
         self.progressbar.set(0.0)  
         self.progressbar.pack(fill="x", padx=15, pady=10)
@@ -156,7 +156,7 @@ class StemSyncApp(ctk.CTk):
         self.time_label = ctk.CTkLabel(self.right_frame, text="00:00 / 00:00", font=ctk.CTkFont(size=11))
         self.time_label.pack(anchor="w", padx=15)
 
-        # Tombol Kontrol Play, Pause, Stop
+       
         self.btn_frame = ctk.CTkFrame(self.right_frame, fg_color="transparent")
         self.btn_frame.pack(anchor="w", padx=15, pady=10)
 
@@ -181,7 +181,7 @@ class StemSyncApp(ctk.CTk):
         )
         self.btn_stop.pack(side="left")
 
-        # Kotak Lirik Karaoke Dinamis
+       
         self.separator = ctk.CTkFrame(self.right_frame, height=2, fg_color="#333333")
         self.separator.pack(fill="x", padx=15, pady=5)
 
@@ -197,7 +197,7 @@ class StemSyncApp(ctk.CTk):
         )
         self.init_instruction_label.pack(pady=20)
 
-        # Tombol AI Whisper & Manual Load
+       
         btn_lrc_frame = ctk.CTkFrame(self.right_frame, fg_color="transparent")
         btn_lrc_frame.pack(fill="x", padx=15, pady=(0, 10))
 
@@ -215,7 +215,7 @@ class StemSyncApp(ctk.CTk):
         )
         self.btn_load_lrc.pack(side="right")
 
-        # --- FOOTER ---
+        
         self.footer_label = ctk.CTkLabel(
             self, 
             text="[ Skripsi Project - StemSync ARA ]", 
